@@ -221,3 +221,32 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Images et découpes générées (très lourd) ---
+data_set/12/
+data_set/24/
+data_set/48/
+data_set/face_detection/
+data_set/face_landmark/
+*.jpg
+*.jpeg
+*.png
+
+# --- Listes d'annotations générées automatiquement ---
+anno_store/pos_*.txt
+anno_store/neg_*.txt
+anno_store/part_*.txt
+anno_store/landmark_*.txt
+anno_store/imglist_anno_*.txt
+
+# --- Poids des modèles entraînés (fichiers binaires lourds) ---
+model_store/*.pt
+model_store/*.pth
+model_store/*.pkl
+pretrained_backup/
+
+# --- Logs et fichiers système ---
+*.log
+runs/
+.DS_Store
+Thumbs.db
