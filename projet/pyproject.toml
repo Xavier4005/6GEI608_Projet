@@ -3,5 +3,11 @@ name = "projet"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-requires-python = ">=3.14"
-dependencies = []
+requires-python = ">=3.12"
+dependencies = [
+    "dlib-bin>=20.0.1.post1",
+    "mtcnn-pytorch",
+]
+
+[tool.uv.sources]
+mtcnn-pytorch = { path = "../mtcnn-pytorch", editable = true }

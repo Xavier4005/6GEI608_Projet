@@ -1,3 +1,10 @@
+import numpy as np
+from PIL import Image
+import torch
+import dlib
+from pathlib import Path
+from mtcnn.core.detect import create_mtcnn_net, MtcnnDetector
+
 class bindModel:
 
     def __init__(self, chemin_modele, seuil_confiance=0.90, marge=0.0, device=None):
@@ -78,3 +85,20 @@ class bindModel:
 
         dessin.save(chemin_sortie)
         return dessin
+
+if __name__ == "__main__":
+
+    EXPERIMENTS = {
+            "name": "exp_02_lr_ajuste",
+            "pnet": "./mtcnn_modele/pnet_epoch_12.pt",
+            "rnet": "./mtcnn_modele/rnet_epoch_12.pt",
+            "onet": "./mtcnn_modele/onet_epoch_14.pt",
+        }
+
+    pnet, rnet, onet = create_mtcnn_net(
+            p_model_path=EXPERIMENTS["pnet"],
+            r_model_path=EXPERIMENTS["rnet"],
+            o_model_path=EXPERIMENTS["onet"],
+            use_cuda=False,
+        )
+    detector = MtcnnDetector(pnet=pnet, rnet=rnet, onet=onet, min_face_size=80)
