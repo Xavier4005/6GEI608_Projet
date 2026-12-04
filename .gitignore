@@ -223,11 +223,11 @@ __marimo__/
 .streamlit/secrets.toml
 
 # --- Images et découpes générées (très lourd) ---
-data_set/12/
-data_set/24/
-data_set/48/
-data_set/face_detection/
-data_set/face_landmark/
+./mtcnn-pytorch/data_set/12/
+./mtcnn-pytorch/data_set/24/
+./mtcnn-pytorch/data_set/48/
+./mtcnn-pytorch/data_set/face_detection/
+./mtcnn-pytorch/data_set/face_landmark/
 *.jpg
 *.jpeg
 *.png
