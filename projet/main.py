@@ -102,3 +102,4 @@ if __name__ == "__main__":
             use_cuda=False,
         )
     detector = MtcnnDetector(pnet=pnet, rnet=rnet, onet=onet, min_face_size=80)
+    bboxs, _ = detector.detect_face(img)
