@@ -1,0 +1,19 @@
+# Environnement conda pour la partie « landmarks » du projet 6GEI608
+# Création :   conda env create -f environment.yml
+# Activation : conda activate somnolence-landmarks
+#
+# dlib vient de conda-forge, déjà compilé pour Windows :
+# pas besoin de Visual Studio ni de CMake.
+name: somnolence-landmarks
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11          # torch 2.2.x (exigé par facenet-pytorch) n'existe pas pour Python 3.13
+  - dlib=20.0
+  - numpy>=1.24,<2       # facenet-pytorch 2.6.0 exige numpy < 2
+  - pip
+  - pip:
+      - opencv-python==4.11.0.86   # 4.12+ exige numpy >= 2 : incompatible avec facenet-pytorch
+      - torch==2.2.2
+      - torchvision==0.17.2
+      - facenet-pytorch==2.6.0

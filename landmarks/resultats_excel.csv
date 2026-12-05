@@ -1,0 +1,7 @@
+﻿date;nom;config;cascade_depth;tree_depth;num_trees_per_cascade_level;nu;oversampling;largeur_visage;n_train;n_test;duree_min;taille_mo;px_train;px_test;nme_train;nme_test;ms_par_visage
+2026-11-28 16:50;essai_rapide;defaut;10;4;500;0,1;20;300;300;100;1,48;65,94;0,86;8,25;0,57;6,24;0,572
+2026-11-28 17:36;complet_defaut;defaut;10;4;500;0,1;20;300;6666;1008;29,87;66,43;4,45;5,83;3,1;4,14;0,659
+2026-11-28 18:34;complet_leger;leger;8;3;300;0,1;20;300;6666;1008;8,4;15,97;6,39;6,72;4,47;4,76;0,175
+2026-11-28 19:35;complet_precis;precis;15;5;500;0,05;20;300;6666;1008;57,12;199,17;3,68;5,65;2,56;4,01;1,24
+2026-11-29 02:56;complet_over10;defaut;10;4;500;0,1;10;300;6666;1008;12,22;66,42;4,23;5,85;2,95;4,15;0,611
+2026-11-29 03:15;complet_cascade6;defaut;6;4;500;0,1;20;300;6666;1008;16,06;39,86;5,47;6,34;3,83;4,49;0,313

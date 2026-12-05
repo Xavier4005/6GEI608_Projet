@@ -1,0 +1,6 @@
+﻿modele;nme_global;machoire;sourcils;nez;yeux;levres_ext;levres_int;points_MAR;points_pose;ms_par_visage
+complet_cascade6;4,49;6,99;4,88;3,02;3;3,82;3,61;3,82;3,89;0,393
+complet_defaut;4,14;6,61;4,55;2,74;2,62;3,46;3,27;3,45;3,53;0,673
+complet_leger;4,76;7,26;5,23;3,22;3,18;4,12;3,92;4,12;4,22;0,212
+complet_over10;4,15;6,69;4,54;2,75;2,56;3,46;3,26;3,45;3,52;0,626
+complet_precis;4,01;6,42;4,41;2,65;2,5;3,34;3,16;3,32;3,38;1,282

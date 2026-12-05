@@ -1,0 +1,10 @@
+# Installation avec pip (Python 3.11 ou 3.12 obligatoire).
+# Sous Windows, dlib se compile : installer d'abord Visual Studio Build Tools
+# (charge de travail « Développement Desktop en C++ ») et CMake.
+#   pip install -r requirements.txt
+numpy>=1.24,<2
+opencv-python==4.11.0.86
+torch==2.2.2
+torchvision==0.17.2
+facenet-pytorch==2.6.0
+dlib==20.0.1

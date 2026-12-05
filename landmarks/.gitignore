@@ -1,0 +1,26 @@
+# .gitignore — partie « landmarks » du projet 6GEI608
+# Liste des fichiers que Git ne doit PAS envoyer sur GitHub.
+
+# Jeu de données 300-W (1,7 Go) : trop lourd, fourni par lien de téléchargement
+ibug_300W_large_face_landmark_dataset/
+*.tar.gz
+
+# Fichiers intermédiaires recréés automatiquement par les scripts
+travail/
+__pycache__/
+*.pyc
+
+# Modèles : seul le modèle final est envoyé
+# (complet_precis.dat fait 199 Mo, au-delà de la limite de 100 Mo de GitHub)
+modeles/*.dat
+!modeles/complet_defaut.dat
+
+# Photos personnelles
+photo*.jpg
+
+# Images contenant des visages de 300-W (licence : usage de recherche seulement)
+apercus/
+comparaison/*.jpg
+
+# Les copies pour Excel (*_excel.csv) sont gardées : elles s'ouvrent
+# directement dans Excel en français (points-virgules, virgules décimales).
