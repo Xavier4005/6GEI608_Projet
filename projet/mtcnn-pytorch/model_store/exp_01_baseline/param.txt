@@ -1,0 +1,5 @@
+lr : 0.001
+
+end_epoch_p : 10
+end_epoch_r : 10
+end_epoch_o : 12
