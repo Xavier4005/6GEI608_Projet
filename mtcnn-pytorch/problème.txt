@@ -1,1 +1,0 @@
-Problème pour éxécutéer l,entrainement sur la carte graphyqwue pour cuda avec pythorch
