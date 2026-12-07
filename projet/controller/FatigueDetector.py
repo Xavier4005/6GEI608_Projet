@@ -33,7 +33,7 @@ CHEMINS_MTCNN = {
 }
 SEUIL_MTCNN = 0.90
 SEUIL_BAILLEMENT = 0.45
-SEUIL_TETE_PENCHEE = 15.0     # pitch (°) au-dessus duquel la tête est penchée vers le bas
+SEUIL_TETE_PENCHEE = -3.0     # pitch (°) au-dessus duquel la tête est penchée vers le bas
 
 
 @dataclass

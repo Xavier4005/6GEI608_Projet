@@ -3,7 +3,7 @@
 class HeadDownDetector:
     """Décide si la tête est penchée vers le bas (pitch au-dessus d'un seuil)."""
 
-    def __init__(self, seuil=15.0, neutre=0.0):
+    def __init__(self, seuil=-3.0, neutre=0.0):
         """neutre : pitch (°) de la personne quand elle se tient droite."""
         self.seuil = seuil
         self.neutre = neutre
@@ -13,4 +13,5 @@ class HeadDownDetector:
         if pose is None:
             return {"baissee": None, "pitch_rel": None}
         pitch_rel = float(pose["pitch"]) - self.neutre
-        return {"baissee": pitch_rel > self.seuil, "pitch_rel": pitch_rel}
+        print(f"Pitch relatif : {pitch_rel:.2f}° (seuil : {self.seuil:.2f}°)")
+        return {"baissee": pitch_rel <= self.seuil, "pitch_rel": pitch_rel}

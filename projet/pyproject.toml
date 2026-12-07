@@ -6,8 +6,6 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "dlib-bin>=20.0.1.post1",
-    "mtcnn-pytorch",
+    "opencv-python>=5.1.0.95",
 ]
 
-[tool.uv.sources]
-mtcnn-pytorch = { path = "../mtcnn-pytorch", editable = true }
