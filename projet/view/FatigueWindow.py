@@ -36,6 +36,10 @@ class FatigueWindow:
         self.image_bgr = None             # photo choisie (OpenCV, BGR)
         self.chemin = None
         self._image_tk = None             # garder une référence, sinon Tkinter efface l'image
+        self._cap = None                  # Gestionnaire de caméras opencv
+
+        #Regarder si il y a des caméras
+        self.camera_dispo = self.lister_cameras()
 
         racine.title("Détection de fatigue — MTCNN + 68 points")
         racine.geometry("820x880")
@@ -45,9 +49,19 @@ class FatigueWindow:
         # --- Barre du haut : ouvrir une photo -------------------------------------------
         haut = tk.Frame(racine, padx=14, pady=10, bg=FOND)
         haut.pack(fill="x")
+
+        self.bouton_camera_etat = tk.BooleanVar(value=False)
+        self.bouton_camera = tk.Checkbutton(haut, text="📷  Utiliser la caméras", font=(POLICE, 11),
+                                       command=self.gerer_camera, padx=10, pady=4, indicatoron=False, selectcolor="#4CAF50", variable=self.bouton_camera_etat)
+        self.bouton_camera.pack(side="left", padx=(15,10), fill="y")
+
+        if len(self.camera_dispo) == 0:
+            self.bouton_camera.config(state="disabled")
+
         self.bouton_ouvrir = tk.Button(haut, text="📂  Ouvrir une photo", font=(POLICE, 11),
                                        command=self.ouvrir_photo, padx=10, pady=4)
         self.bouton_ouvrir.pack(side="left")
+
         self.etiquette_fichier = tk.Label(haut, text="Aucune photo choisie", font=(POLICE, 10),
                                           fg=TEXTE_DISCRET, bg=FOND, anchor="w")
         self.etiquette_fichier.pack(side="left", padx=12, fill="x", expand=True)
@@ -139,12 +153,81 @@ class FatigueWindow:
         self._effacer_resultat()
         self._maj_bouton()
 
+    # ------------------------------------------------------------------------------------------
+    # Gérer l'utilisation de la caméras
+    # ------------------------------------------------------------------------------------------
+    def gerer_camera(self):
+        if self.bouton_camera_etat.get():
+            # Faire disparaitre les deux widjet de chercher les photo par dossier
+            self.bouton_ouvrir.pack_forget()
+            self.etiquette_fichier.pack_forget()
+            thread = threading.Thread(target=self._worker_ouvrir_camera, daemon=True)
+            thread.start()
+
+        else:
+            self.bouton_ouvrir.pack(side="left")
+            self.etiquette_fichier.pack(side="left", padx=12, fill="x", expand=True)
+            self.zone_image.config(image="", text="La photo s'affichera ici")
+            if self.cap is not None:
+                self.cap.release()
+                self.cap = None
+
+    def lire_flux(self):
+        if self.cap is not None and self.bouton_camera_etat.get():
+            succes, frame = self.cap.read()
+            if succes:
+                self.image_bgr = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+                self._afficher(self.image_bgr)
+                self._effacer_resultat()
+                self._maj_bouton()
+                
+
+            self.racine.after(15, self.lire_flux)
+
+    def arreter_camera(self):
+        self.bouton_camera_etat.set(False)
+        if self.cap is not None:
+            self.cap.release()
+            self.cap = None
+
+    def _worker_ouvrir_camera(self):
+        self.cap = cv2.VideoCapture(self.camera_dispo[0], cv2.CAP_DSHOW)
+        self.racine.after(0, self._callback_camera_ouverte)
+
+
+    def _callback_camera_ouverte(self):
+        if self.cap is None or not self.cap.isOpened():
+            self.bouton_ouvrir.pack(side="left")
+            self.etiquette_fichier.pack(side="left", padx=12, fill="x", expand=True)
+            self.bouton_camera_etat.set(False)
+            return
+
+        self.lire_flux()
+
+    def lister_cameras(self, max_test=5):
+        cv2.utils.logging.setLogLevel(cv2.utils.logging.LOG_LEVEL_SILENT)
+        cameras = []
+        for index in range(max_test):
+            cap = cv2.VideoCapture(index, cv2.CAP_DSHOW)
+            if cap.isOpened():
+                succes, _ = cap.read()
+                cap.release()
+                if succes:
+                    cameras.append(index)
+            else:
+                break
+        return cameras  # Ex: [0] ou [0, 1], ou [] si aucune caméra
+
 
     # Détection
 
     def lancer_detection(self):
         if self.detecteur is None or self.image_bgr is None:
             return
+
+        if self.bouton_camera_etat.get():
+            self.arreter_camera()
+            
         self.bouton_detecter.config(state="disabled", bg="#7fa6f0")
         self.bouton_ouvrir.config(state="disabled")
         self.etat.config(text="Détection en cours…", fg=TEXTE_DISCRET)
