@@ -8,7 +8,7 @@ from collections import Counter
 import cv2
 import numpy as np
 
-# Régions du schéma Multi-PIE à 68 points, indices à partir de 0 (comme dlib).
+
 # Dans les formules du rapport (numérotées à partir de 1), il faut ajouter 1.
 REGIONS = {
     "machoire":  (range(0, 17),  (255, 255, 255)),   # blanc
