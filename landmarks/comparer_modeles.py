@@ -20,7 +20,7 @@ REGIONS = {
     "yeux":             list(range(36, 48)),
     "levres_ext":       list(range(48, 60)),
     "levres_int":       list(range(60, 68)),
-    # Points utilisés par l'équipe (formules de Xavier.docx, converties en indices 0) :
+    
     # MAR : p49, p51, p52, p53, p55, p57, p58, p59  →  48, 50, 51, 52, 54, 56, 57, 58
     "points_MAR":       [48, 50, 51, 52, 54, 56, 57, 58],
     # Pose : nez p31, menton p9, coins des yeux p37 et p46, coins de la bouche p49 et p55
