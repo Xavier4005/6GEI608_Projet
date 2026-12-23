@@ -16,8 +16,7 @@ import numpy as np
 # Préréglages des hyperparamètres
 #   « defaut »  : valeurs par défaut de dlib (affichées par
 #                 dlib.shape_predictor_training_options())
-#   « leger », « standard », « precis » : les trois réglages notés dans le
-#                 document de recherche de l'équipe (Xavier.docx)
+#   « leger », « standard », « precis » 
 # ------------------------------------------------------------------------------
 CONFIGS = {
     "defaut":   dict(cascade_depth=10, tree_depth=4, num_trees_per_cascade_level=500, nu=0.1),

@@ -26,7 +26,7 @@ REGIONS = {
     "levres_ext": list(range(48, 60)),
     "levres_int": list(range(60, 68)),
 }
-# Points de la formule du MAR de Xavier.docx : p49, p51, p52, p53, p55, p57, p58, p59
+# Points de la formule du MAR : p49, p51, p52, p53, p55, p57, p58, p59
 POINTS_MAR = {"coin_g": 48, "haut_1": 50, "haut_2": 51, "haut_3": 52,
               "coin_d": 54, "bas_3": 56, "bas_2": 57, "bas_1": 58}
 # Points pour l'inclinaison de la tête (solvePnP) : p31, p9, p37, p46, p49, p55
