@@ -10,12 +10,17 @@ Le rapport complet du projet est disponible dans ce dépôt aux formats **Word**
 
 ## Instructions de lancement
 
-1. Initialisez l'environnement en exécutant le script d'installation :
+1. Accédez au dossier `projet` :
 ```powershell
-./projet/setup.ps1
+cd projet
 ```
 
-2. Démarrez ensuite l'application avec :
+2. Initialisez l'environnement en exécutant le script d'installation :
+```powershell
+./setup.ps1
+```
+
+3. Démarrez ensuite l'application avec :
 ```bash
 uv run interface.py
 ```
